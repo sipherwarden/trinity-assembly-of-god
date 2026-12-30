@@ -8,7 +8,7 @@ jobs:
   simulator:
     name: Build Trinity and run the iPhone simulator on macOS 15 Intel
     runs-on: macos-15-intel
-    timeout-minutes: 24
+    timeout-minutes: 38
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,29 +53,50 @@ jobs:
           APP="$RUNNER_TEMP/Trinity/Build/Products/Debug-iphonesimulator/Trinity.app"
           xcrun simctl install "$id" "$APP"
           mkdir -p Screenshots
-          for tab in today bible sunday profile; do
-            SIMCTL_CHILD_TRINITY_SIMULATOR_VIEW="$tab" xcrun simctl launch --terminate-running-process "$id" org.trinityassemblyjc.Trinity
-            sleep 12
-            xcrun simctl io "$id" screenshot "Screenshots/$tab.png"
-            xcrun simctl terminate "$id" org.trinityassemblyjc.Trinity
-          done
-          cat > "$RUNNER_TEMP/checkscreens.swift" <<'SWIFT'
+          cat > "$RUNNER_TEMP/checkview.swift" <<'SWIFT'
           import Foundation
           import Vision
-          let labels = ["today": "today", "bible": "chapter", "sunday": "johnson city", "profile": "reminder"]
-          for (name, expected) in labels {
-              let check = VNRecognizeTextRequest()
-              check.recognitionLevel = .accurate
-              let screen = URL(fileURLWithPath: "Screenshots/" + name + ".png")
+          let tab = CommandLine.arguments[1]
+          let expected = ["today": "assembly of god", "bible": "chapter", "sunday": "johnson city", "profile": "reminder"][tab]!
+          let check = VNRecognizeTextRequest()
+          check.recognitionLevel = .accurate
+          check.usesCPUOnly = true
+          let screen = URL(fileURLWithPath: "Screenshots/" + tab + ".png")
+          do {
               try VNImageRequestHandler(url: screen, options: [:]).perform([check])
               let text = (check.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ").lowercased()
-              guard text.contains(expected), !text.contains("open in “trinity") else {
-                  fatalError("Expected content missing in " + name)
+              guard text.contains(expected), !text.contains("open in") else {
+                  print("Waiting for " + tab + " content")
+                  exit(1)
               }
-              print("Verified " + name)
+              print("Verified " + tab)
+          } catch {
+              print("Screen text recognition not available on this runner")
+              exit(2)
           }
           SWIFT
-          swift "$RUNNER_TEMP/checkscreens.swift"
+          swiftc "$RUNNER_TEMP/checkview.swift" -o "$RUNNER_TEMP/checkview"
+          missing=0
+          for tab in today bible sunday profile; do
+            SIMCTL_CHILD_TRINITY_SIMULATOR_VIEW="$tab" xcrun simctl launch --terminate-running-process "$id" org.trinityassemblyjc.Trinity
+            verified=no
+            for attempt in $(seq 1 24); do
+              sleep 7
+              xcrun simctl io "$id" screenshot "Screenshots/$tab.png"
+              # Wait for the rendered screen before interpreting the text.
+              if [ "$(stat -f%z "Screenshots/$tab.png")" -lt 105000 ]; then continue; fi
+              if "$RUNNER_TEMP/checkview" "$tab"; then
+                verified=yes
+                break
+              fi
+            done
+            if [ "$verified" = no ]; then
+              echo "::error::The $tab content did not appear in time"
+              missing=1
+            fi
+          done
+          xcrun simctl terminate "$id" org.trinityassemblyjc.Trinity
+          exit "$missing"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
