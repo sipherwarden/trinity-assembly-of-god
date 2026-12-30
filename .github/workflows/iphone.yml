@@ -65,7 +65,8 @@ jobs:
           do {
               try VNImageRequestHandler(url: screen, options: [:]).perform([check])
               let text = (check.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ").lowercased()
-              guard text.contains(expected), !text.contains("open in") else {
+              let systemPrompt = text.contains("open in") && text.contains("cancel")
+              guard text.contains(expected), !systemPrompt else {
                   print("Waiting for " + tab + " content")
                   exit(1)
               }
