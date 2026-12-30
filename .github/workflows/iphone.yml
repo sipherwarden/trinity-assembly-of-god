@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -version
-          plutil -lint ios/App.plist ios/Widget.plist
+          plutil -lint ios/App.plist ios/Widget.plist ios/PrivacyInfo.xcprivacy
           xcrun simctl list devices available | grep 'iPhone' | head -12 || true
           python3 - <<'PY'
           import json
@@ -36,6 +36,14 @@ jobs:
           test -s "$APP/kjv.json"
           test -s "$APP/PlugIns/TrinityWidget.appex/TrinityWidget"
           test -s "$APP/PlugIns/TrinityWidget.appex/daily.json"
+      - name: Compile unsigned Release for iPhone
+        run: |
+          xcodebuild -project ios/Trinity.xcodeproj -scheme Trinity -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/TrinityDevice" CODE_SIGNING_ALLOWED=NO build
+          DEVICE="$RUNNER_TEMP/TrinityDevice/Build/Products/Release-iphoneos/Trinity.app"
+          test -s "$DEVICE/Trinity"
+          test -s "$DEVICE/PlugIns/TrinityWidget.appex/TrinityWidget"
+          plutil -lint "$DEVICE/PrivacyInfo.xcprivacy"
+          test "$(plutil -extract NSPrivacyAccessedAPITypes.0.NSPrivacyAccessedAPITypeReasons.0 raw "$DEVICE/PrivacyInfo.xcprivacy")" = CA92.1
       - name: Launch Trinity and test its Bible deep link
         run: |
           set -euo pipefail
@@ -63,6 +71,3 @@ jobs:
           path: Screenshots/*.png
           retention-days: 7
           if-no-files-found: error
-      - name: Compile unsigned Release for iPhone
-        run: |
-          xcodebuild -project ios/Trinity.xcodeproj -scheme Trinity -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/TrinityDevice" CODE_SIGNING_ALLOWED=NO build

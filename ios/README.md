@@ -14,6 +14,8 @@ Keep the ios and public folders side by side. Open Trinity.xcodeproj on a Mac, s
 - Install medium and large widgets and verify the same daily passage as Today. Tap the widget to return to Today.
 - Check VoiceOver, Dynamic Type and light and dark appearances on a real device.
 
-The Swift syntax trees, project structure, bundle properties and data were checked on Windows. Compilation, signing and physical device behavior require Apple tooling.
+The GitHub Actions workflow builds the simulator and unsigned device targets. It launches the app on a simulator, opens the Bible and checks the Today destination used by the widget. Check the latest workflow result before distributing. Signing and physical-device tests are separate steps.
+
+PrivacyInfo.xcprivacy declares app-only UserDefaults access for the selected book, chapter and larger-type preference. See [Apple’s accepted reasons](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitypereasons). Review privacy disclosures and the production data flow before any App Store submission.
 
 The KJV dataset license is in public/connect/LICENSE.txt. Additional credits are on the [Trinity sources page](https://trinity-assembly-jc.jctn.workers.dev/sources/).

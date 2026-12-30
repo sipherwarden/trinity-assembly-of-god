@@ -11,78 +11,80 @@ AB0000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourceco
 AB0000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text.json; path = "../public/connect/kjv.json"; sourceTree = "<group>"; };
 AB0000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.json; path = "../public/daily.json"; sourceTree = "<group>"; };
 AB0000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
-AB000000000000000000000A = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Trinity.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-AB000000000000000000000B = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = "TrinityWidget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
-AB000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App.plist"; sourceTree = "<group>"; };
-AB000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widget.plist"; sourceTree = "<group>"; };
+AB000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+AB000000000000000000000B = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Trinity.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+AB000000000000000000000C = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = "TrinityWidget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+AB000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App.plist"; sourceTree = "<group>"; };
+AB000000000000000000000F = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widget.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-AB000000000000000000000C = {isa = PBXGroup; children = (AB000000000000000000000A, AB000000000000000000000B,); name = Products; sourceTree = "<group>"; };
-AB000000000000000000000F = {isa = PBXGroup; children = (AB0000000000000000000004, AB0000000000000000000005, AB0000000000000000000006, AB0000000000000000000007, AB0000000000000000000008, AB0000000000000000000009, AB000000000000000000000D, AB000000000000000000000E, AB000000000000000000000C,); sourceTree = "<group>"; };
+AB000000000000000000000D = {isa = PBXGroup; children = (AB000000000000000000000B, AB000000000000000000000C,); name = Products; sourceTree = "<group>"; };
+AB0000000000000000000010 = {isa = PBXGroup; children = (AB0000000000000000000004, AB0000000000000000000005, AB0000000000000000000006, AB0000000000000000000007, AB0000000000000000000008, AB0000000000000000000009, AB000000000000000000000A, AB000000000000000000000E, AB000000000000000000000F, AB000000000000000000000D,); sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXContainerItemProxy section */
-AB0000000000000000000010 = {isa = PBXContainerItemProxy; containerPortal = AB0000000000000000000001; proxyType = 1; remoteGlobalIDString = AB0000000000000000000003; remoteInfo = TrinityWidget; };
+AB0000000000000000000011 = {isa = PBXContainerItemProxy; containerPortal = AB0000000000000000000001; proxyType = 1; remoteGlobalIDString = AB0000000000000000000003; remoteInfo = TrinityWidget; };
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXTargetDependency section */
-AB0000000000000000000011 = {isa = PBXTargetDependency; target = AB0000000000000000000003; targetProxy = AB0000000000000000000010; };
+AB0000000000000000000012 = {isa = PBXTargetDependency; target = AB0000000000000000000003; targetProxy = AB0000000000000000000011; };
 /* End PBXTargetDependency section */
 
 /* Begin PBXBuildFile section */
-AB0000000000000000000012 = {isa = PBXBuildFile; fileRef = AB0000000000000000000004;  };
-AB0000000000000000000013 = {isa = PBXBuildFile; fileRef = AB0000000000000000000005;  };
-AB0000000000000000000016 = {isa = PBXBuildFile; fileRef = AB0000000000000000000008;  };
-AB0000000000000000000017 = {isa = PBXBuildFile; fileRef = AB0000000000000000000007;  };
-AB0000000000000000000018 = {isa = PBXBuildFile; fileRef = AB0000000000000000000009;  };
-AB000000000000000000001A = {isa = PBXBuildFile; fileRef = AB000000000000000000000B; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-AB000000000000000000001F = {isa = PBXBuildFile; fileRef = AB0000000000000000000006;  };
-AB0000000000000000000020 = {isa = PBXBuildFile; fileRef = AB0000000000000000000005;  };
-AB0000000000000000000023 = {isa = PBXBuildFile; fileRef = AB0000000000000000000008;  };
+AB0000000000000000000013 = {isa = PBXBuildFile; fileRef = AB0000000000000000000004;  };
+AB0000000000000000000014 = {isa = PBXBuildFile; fileRef = AB0000000000000000000005;  };
+AB0000000000000000000017 = {isa = PBXBuildFile; fileRef = AB0000000000000000000008;  };
+AB0000000000000000000018 = {isa = PBXBuildFile; fileRef = AB0000000000000000000007;  };
+AB0000000000000000000019 = {isa = PBXBuildFile; fileRef = AB0000000000000000000009;  };
+AB000000000000000000001A = {isa = PBXBuildFile; fileRef = AB000000000000000000000A;  };
+AB000000000000000000001C = {isa = PBXBuildFile; fileRef = AB000000000000000000000C; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+AB0000000000000000000021 = {isa = PBXBuildFile; fileRef = AB0000000000000000000006;  };
+AB0000000000000000000022 = {isa = PBXBuildFile; fileRef = AB0000000000000000000005;  };
+AB0000000000000000000025 = {isa = PBXBuildFile; fileRef = AB0000000000000000000008;  };
 /* End PBXBuildFile section */
 
 /* Begin PBXSourcesBuildPhase section */
-AB0000000000000000000014 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000012, AB0000000000000000000013,); runOnlyForDeploymentPostprocessing = 0; };
-AB0000000000000000000021 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;  files = (AB000000000000000000001F, AB0000000000000000000020,); runOnlyForDeploymentPostprocessing = 0; };
+AB0000000000000000000015 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000013, AB0000000000000000000014,); runOnlyForDeploymentPostprocessing = 0; };
+AB0000000000000000000023 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000021, AB0000000000000000000022,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXFrameworksBuildPhase section */
-AB0000000000000000000015 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647;  files = (); runOnlyForDeploymentPostprocessing = 0; };
-AB0000000000000000000022 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647;  files = (); runOnlyForDeploymentPostprocessing = 0; };
+AB0000000000000000000016 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647;  files = (); runOnlyForDeploymentPostprocessing = 0; };
+AB0000000000000000000024 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647;  files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
-AB0000000000000000000019 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000016, AB0000000000000000000017, AB0000000000000000000018,); runOnlyForDeploymentPostprocessing = 0; };
-AB0000000000000000000024 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000023,); runOnlyForDeploymentPostprocessing = 0; };
+AB000000000000000000001B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000017, AB0000000000000000000018, AB0000000000000000000019, AB000000000000000000001A,); runOnlyForDeploymentPostprocessing = 0; };
+AB0000000000000000000026 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647;  files = (AB0000000000000000000025,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-AB000000000000000000001B = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; name = "Embed App Extensions"; files = (AB000000000000000000001A,); runOnlyForDeploymentPostprocessing = 0; };
+AB000000000000000000001D = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; name = "Embed App Extensions"; files = (AB000000000000000000001C,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-AB000000000000000000001C = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity; INFOPLIST_FILE = App.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Debug; };
-AB000000000000000000001D = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity; INFOPLIST_FILE = App.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Release; };
-AB0000000000000000000025 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity.Widget; INFOPLIST_FILE = Widget.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Debug; };
-AB0000000000000000000026 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity.Widget; INFOPLIST_FILE = Widget.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Release; };
-AB0000000000000000000028 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
-AB0000000000000000000029 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+AB000000000000000000001E = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity; INFOPLIST_FILE = App.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Debug; };
+AB000000000000000000001F = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity; INFOPLIST_FILE = App.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Release; };
+AB0000000000000000000027 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity.Widget; INFOPLIST_FILE = Widget.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Debug; };
+AB0000000000000000000028 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.trinityassemblyjc.Trinity.Widget; INFOPLIST_FILE = Widget.plist; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Release; };
+AB000000000000000000002A = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
+AB000000000000000000002B = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-AB000000000000000000001E = {isa = XCConfigurationList; buildConfigurations = (AB000000000000000000001C, AB000000000000000000001D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-AB0000000000000000000027 = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000025, AB0000000000000000000026,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-AB000000000000000000002A = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000028, AB0000000000000000000029,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+AB0000000000000000000020 = {isa = XCConfigurationList; buildConfigurations = (AB000000000000000000001E, AB000000000000000000001F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+AB0000000000000000000029 = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000027, AB0000000000000000000028,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+AB000000000000000000002C = {isa = XCConfigurationList; buildConfigurations = (AB000000000000000000002A, AB000000000000000000002B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 
 /* Begin PBXNativeTarget section */
-AB0000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = AB000000000000000000001E; buildPhases = (AB0000000000000000000014, AB0000000000000000000015, AB0000000000000000000019, AB000000000000000000001B,); buildRules = (); dependencies = (AB0000000000000000000011,); name = Trinity; productName = Trinity; productReference = AB000000000000000000000A; productType = "com.apple.product-type.application"; };
-AB0000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = AB0000000000000000000027; buildPhases = (AB0000000000000000000021, AB0000000000000000000022, AB0000000000000000000024,); buildRules = (); dependencies = (); name = TrinityWidget; productName = TrinityWidget; productReference = AB000000000000000000000B; productType = "com.apple.product-type.app-extension"; };
+AB0000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = AB0000000000000000000020; buildPhases = (AB0000000000000000000015, AB0000000000000000000016, AB000000000000000000001B, AB000000000000000000001D,); buildRules = (); dependencies = (AB0000000000000000000012,); name = Trinity; productName = Trinity; productReference = AB000000000000000000000B; productType = "com.apple.product-type.application"; };
+AB0000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = AB0000000000000000000029; buildPhases = (AB0000000000000000000023, AB0000000000000000000024, AB0000000000000000000026,); buildRules = (); dependencies = (); name = TrinityWidget; productName = TrinityWidget; productReference = AB000000000000000000000C; productType = "com.apple.product-type.app-extension"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-AB0000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; BuildIndependentTargetsInParallel = YES; }; buildConfigurationList = AB000000000000000000002A; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base, ); mainGroup = AB000000000000000000000F; productRefGroup = AB000000000000000000000C; projectDirPath = ""; projectRoot = ""; targets = (AB0000000000000000000002, AB0000000000000000000003,); };
+AB0000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; BuildIndependentTargetsInParallel = YES; }; buildConfigurationList = AB000000000000000000002C; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base, ); mainGroup = AB0000000000000000000010; productRefGroup = AB000000000000000000000D; projectDirPath = ""; projectRoot = ""; targets = (AB0000000000000000000002, AB0000000000000000000003,); };
 /* End PBXProject section */
 };
 rootObject = AB0000000000000000000001;
