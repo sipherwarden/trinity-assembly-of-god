@@ -9,5 +9,5 @@
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>UILaunchScreen</key><dict/><key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>trinityjc</string></array></dict></array><key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+<key>NSFaceIDUsageDescription</key><string>Unlock your private prayer journal on this iPhone.</string><key>NSLocationWhenInUseUsageDescription</key><string>Estimate your drive to Trinity when you request an arrival time. You can also enter the drive time yourself.</string><key>CKSharingSupported</key><true/><key>BGTaskSchedulerPermittedIdentifiers</key><array><string>org.trinityassemblyjc.Trinity.news</string></array><key>UIBackgroundModes</key><array><string>fetch</string><string>remote-notification</string></array><key>UILaunchScreen</key><dict/><key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>trinityjc</string></array></dict></array><key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
 </dict></plist>
