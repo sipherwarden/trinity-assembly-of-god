@@ -1,46 +1,6 @@
 import SwiftUI
 import MapKit
 
-struct StudyLesson: Decodable, Identifiable {
-    let id, path, name, thought, first, second, action, verse, reference: String
-}
-
-struct StudyPlan: Decodable, Identifiable {
-    let id, title: String
-    let lessons: [StudyLesson]
-}
-
-struct Journey: Decodable {
-    struct Stop: Decodable, Identifiable {
-        let name, story, reference: String
-        let latitude, longitude: Double
-        var id: String { name }
-        var point: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
-    }
-    let title: String
-    let stops: [Stop]
-}
-
-struct QuizItem: Decodable {
-    let prompt, answer, reference: String
-    let choices: [String]
-}
-
-struct MinistryLibrary: Decodable {
-    let studies: [StudyPlan]
-    let journeys: [Journey]
-    let questions: [QuizItem]
-    let homeCourse, homeStories, guides: [[String]]
-    static let shared: MinistryLibrary = {
-        guard let file = Bundle.main.url(forResource: "Library", withExtension: "json"),
-              let data = try? Data(contentsOf: file),
-              let value = try? JSONDecoder().decode(MinistryLibrary.self, from: data),
-              value.questions.count == 600, value.studies.count == 21, value.journeys.count == 3,
-              value.homeCourse.count == 30 else { preconditionFailure("Check bundled study data") }
-        return value
-    }()
-}
-
 enum CloudAccess {
     static var available: Bool {
 #if targetEnvironment(simulator)
@@ -61,8 +21,14 @@ final class ReadingProgress: ObservableObject {
     @Published var message = ""
     var count: Int { records.values.filter { $0 > 0 }.count }
     var stars: Int { scores.values.filter { $0 >= 4 }.count }
+    @Published private var recentID = UserDefaults.standard.string(forKey: "recentLesson")
+    func opened(_ lesson: StudyLesson) {
+        guard recentID != lesson.id else { return }
+        recentID = lesson.id
+        UserDefaults.standard.set(lesson.id, forKey: "recentLesson")
+    }
     var continuation: StudyLesson? {
-        guard let id = UserDefaults.standard.string(forKey: "recentLesson") else { return nil }
+        guard let id = recentID else { return nil }
         return MinistryLibrary.shared.studies.flatMap(\.lessons).first { $0.id == id }
     }
     func completed(_ lesson: StudyLesson) -> Bool { (records[lesson.id] ?? 0) > 0 }
@@ -192,7 +158,11 @@ struct LessonView: View {
     var body: some View {
         List {
             Section { ScripturePanel(text: lesson.verse, reference: lesson.reference) }
-            Section(lesson.name) { Text(lesson.thought).lineSpacing(5).textSelection(.enabled) }
+            Section {
+                ChapterLink(reference: lesson.reference)
+                Text(lesson.name).font(.title2.bold())
+                Text(lesson.thought).lineSpacing(5).textSelection(.enabled)
+            }
             Section("Think it over") { Text(lesson.first); Text(lesson.second) }
             Section("Try this today") { Text(lesson.action) }
             Section {
@@ -206,7 +176,7 @@ struct LessonView: View {
         }
         .navigationTitle(plan?.title ?? "Bible study")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { UserDefaults.standard.set(lesson.id, forKey: "recentLesson") }
+        .onAppear { progress.opened(lesson) }
     }
 }
 
@@ -241,6 +211,7 @@ struct BibleJourneys: View {
                 Text(place.name).font(.title2.bold())
                 Text(place.story)
                 Text(place.reference).bold()
+                ChapterLink(reference: place.reference)
                 HStack {
                     Button("Previous") { stop -= 1; camera = .automatic }.disabled(stop == 0)
                     Spacer()
@@ -317,6 +288,7 @@ struct TriviaView: View {
                     Section(result ? "Correct" : "Keep practicing") {
                         Text(question.answer).bold()
                         Text(question.reference + " · KJV")
+                        ChapterLink(reference: question.reference)
                         Button(step == 4 ? "See score" : "Next question") { step += 1; self.result = nil; answer = "" }
                     }
                 } else if question.choices.isEmpty {

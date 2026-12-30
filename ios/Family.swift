@@ -165,6 +165,7 @@ struct FamilyCenter: View {
                             NavigationLink(row[0]) {
                                 List {
                                     Section(row[1]) { Text(row[2]).font(.title3) }
+                                    ChapterLink(reference: row[1])
                                     Section("Talk together") { Text(row[3]) }
                                     Section("Do together") { Text(row[4]) }
                                 }.navigationTitle(row[0])
@@ -225,6 +226,7 @@ struct FamilyReading: View {
     var body: some View {
         List {
             Section("Read together · " + row[1]) { Text(row[3]).font(.system(.title2, design: .serif)) }
+            ChapterLink(reference: row[1])
             Section("For discussion") { Text(row[2]) }
             Section("Pray and respond") { Text("Thank God for what you noticed. Choose one small action to try before tomorrow.") }
             Section(family.selected == nil ? "On this device" : "Shared with your family") {

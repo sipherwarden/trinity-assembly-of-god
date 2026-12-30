@@ -25,6 +25,8 @@ struct TrinityTabs: View {
 #if targetEnvironment(simulator)
         switch ProcessInfo.processInfo.environment["TRINITY_SIMULATOR_VIEW"] {
         case "study": StudyLibraryView()
+        case "lesson": LessonView(lesson: MinistryLibrary.shared.studies[0].lessons[0])
+        case "chapter": ChapterReader(reference: "Psalm 23:1")
         case "trivia": BibleChallenge()
         case "family": FamilyCenter()
         case "sermons": SermonPlayer()
@@ -127,6 +129,7 @@ struct TodayScreen: View {
                     Text(reading.thought)
                     Text(reading.question).bold()
                     Text(reading.prayer).italic()
+                    ChapterLink(reference: reading.reference)
                 }
                 Section("More on the website") {
                     ChurchLink("Make a reading plan", "checklist", "readingPlan")
@@ -139,14 +142,55 @@ struct TodayScreen: View {
     }
 }
 
-struct ScriptureBook: Decodable, Identifiable {
-    let name: String
-    let chapters: [[String]]
-    var id: String { name }
-    init(from decoder: Decoder) throws {
-        var row = try decoder.unkeyedContainer()
-        name = try row.decode(String.self)
-        chapters = try row.decode([[String]].self)
+struct ChapterLink: View {
+    let reference: String
+    var body: some View {
+        NavigationLink {
+            ChapterReader(reference: reference)
+        } label: { Label("Read full chapter", systemImage: "book") }
+    }
+}
+
+struct ChapterReader: View {
+    let reference: String
+    @AppStorage("large") private var large = false
+    var body: some View {
+        if let passage = Passage(reference, in: ScriptureBook.library) {
+            ScrollViewReader { proxy in
+                List {
+                    ForEach(passage.lines.indices, id: \.self) { i in
+                        let focus = i + 1 == passage.verse
+                        Text("\(i+1)  " + passage.lines[i])
+                            .font(.system(large ? .title2 : .body, design: .serif))
+                            .fontWeight(focus ? .semibold : .regular)
+                            .lineSpacing(5)
+                            .textSelection(.enabled)
+                            .padding(.vertical, 6)
+                            .accessibilityAddTraits(focus ? .isSelected : [])
+                            .listRowBackground(focus ? Color.orange.opacity(0.19) : Color(uiColor: .secondarySystemGroupedBackground))
+                            .id(i)
+                    }
+                }
+                .navigationTitle("\(passage.book) \(passage.chapter) · KJV")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { large.toggle() } label: {
+                            Label(large ? "Standard type" : "Larger type", systemImage: "textformat.size")
+                        }
+                    }
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("Return to \(reference)") { withAnimation { proxy.scrollTo(passage.verse-1, anchor: .center) } }
+                    }
+                }
+                .task {
+                    await Task.yield()
+                    proxy.scrollTo(passage.verse-1, anchor: .center)
+                }
+            }
+        } else {
+            ContentUnavailableView("Chapter unavailable", systemImage: "book.closed", description: Text(reference))
+        }
     }
 }
 
@@ -199,10 +243,8 @@ struct BibleScreen: View {
         .toolbar { NavigationLink("Study") { StudyLibraryView() } }
         .task {
             guard books.isEmpty else { return }
-            guard let url = Bundle.main.url(forResource: "kjv", withExtension: "json"),
-                  let data = try? Data(contentsOf: url),
-                  let library = try? JSONDecoder().decode([ScriptureBook].self, from: data),
-                  library.count == 66 else { failed = true; return }
+            let library = ScriptureBook.library
+            guard !library.isEmpty else { failed = true; return }
             if !library.indices.contains(currentBook) || !library[currentBook].chapters.indices.contains(chapter) {
                 currentBook = 0
                 chapter = 0
