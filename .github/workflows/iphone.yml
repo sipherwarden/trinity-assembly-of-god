@@ -6,8 +6,8 @@ permissions:
   contents: read
 jobs:
   simulator:
-    name: Build Trinity and open it on iPhone
-    runs-on: macos-15
+    name: Build Trinity and run the iPhone simulator on macOS 26
+    runs-on: macos-26
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4

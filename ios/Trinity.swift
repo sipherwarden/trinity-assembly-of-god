@@ -186,6 +186,7 @@ struct SundayScreen: View {
                 ChurchLink("Check in", "checkmark.circle", "checkin")
                 ChurchLink("Service changes and events", "calendar", "events")
                 ChurchLink("Worship songs", "music.note", "setlist")
+                Link("Subscribe to the church calendar", destination: URL(string: "webcal://trinity-assembly-jc.jctn.workers.dev/api/trinity.ics")!)
             }
             Section("From Trinity") {
                 Text(status).font(.caption)
