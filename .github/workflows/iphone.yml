@@ -44,7 +44,7 @@ jobs:
           test -s "$DEVICE/PlugIns/TrinityWidget.appex/TrinityWidget"
           plutil -lint "$DEVICE/PrivacyInfo.xcprivacy"
           test "$(plutil -extract NSPrivacyAccessedAPITypes.0.NSPrivacyAccessedAPITypeReasons.0 raw "$DEVICE/PrivacyInfo.xcprivacy")" = CA92.1
-      - name: Launch Trinity and test its Bible deep link
+      - name: Launch and check all four Trinity screens
         run: |
           set -euo pipefail
           id=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; print(next(d["udid"] for os,rows in reversed(list(json.load(sys.stdin)["devices"].items())) if "iOS" in os for d in rows if d["name"].startswith("iPhone")))')
@@ -52,20 +52,32 @@ jobs:
           xcrun simctl bootstatus "$id" -b
           APP="$RUNNER_TEMP/Trinity/Build/Products/Debug-iphonesimulator/Trinity.app"
           xcrun simctl install "$id" "$APP"
-          xcrun simctl launch "$id" org.trinityassemblyjc.Trinity
-          sleep 9
           mkdir -p Screenshots
-          xcrun simctl io "$id" screenshot Screenshots/Today.png
-          xcrun simctl openurl "$id" 'trinityjc://bible'
-          sleep 5
-          xcrun simctl io "$id" screenshot Screenshots/Bible.png
-          xcrun simctl launch --terminate-running-process "$id" org.trinityassemblyjc.Trinity
-          sleep 4
-          xcrun simctl openurl "$id" 'trinityjc://today'
-          sleep 3
-          xcrun simctl io "$id" screenshot Screenshots/WidgetDestination.png
-          xcrun simctl terminate "$id" org.trinityassemblyjc.Trinity
+          for tab in today bible sunday profile; do
+            SIMCTL_CHILD_TRINITY_SIMULATOR_VIEW="$tab" xcrun simctl launch --terminate-running-process "$id" org.trinityassemblyjc.Trinity
+            sleep 12
+            xcrun simctl io "$id" screenshot "Screenshots/$tab.png"
+            xcrun simctl terminate "$id" org.trinityassemblyjc.Trinity
+          done
+          cat > "$RUNNER_TEMP/checkscreens.swift" <<'SWIFT'
+          import Foundation
+          import Vision
+          let labels = ["today": "today", "bible": "chapter", "sunday": "johnson city", "profile": "reminder"]
+          for (name, expected) in labels {
+              let check = VNRecognizeTextRequest()
+              check.recognitionLevel = .accurate
+              let screen = URL(fileURLWithPath: "Screenshots/" + name + ".png")
+              try VNImageRequestHandler(url: screen, options: [:]).perform([check])
+              let text = (check.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ").lowercased()
+              guard text.contains(expected), !text.contains("open in “trinity") else {
+                  fatalError("Expected content missing in " + name)
+              }
+              print("Verified " + name)
+          }
+          SWIFT
+          swift "$RUNNER_TEMP/checkscreens.swift"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Trinity-iPhone-screens
           path: Screenshots/*.png

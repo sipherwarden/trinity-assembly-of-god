@@ -9,7 +9,15 @@ struct TrinityApp: App {
 }
 
 struct TrinityTabs: View {
-    @State private var tab = 0
+    @State private var tab = TrinityTabs.initialTab
+    static var initialTab: Int {
+#if targetEnvironment(simulator)
+        if let route = ProcessInfo.processInfo.environment["TRINITY_SIMULATOR_VIEW"] {
+            return ["today": 0, "bible": 1, "sunday": 2, "profile": 3][route] ?? 0
+        }
+#endif
+        return 0
+    }
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack { TodayScreen() }
