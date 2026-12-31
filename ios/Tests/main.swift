@@ -59,3 +59,7 @@ precondition(track.link == nil)
 let partial = ChurchFeed.decode(publicData: nil, communityData: community, serviceData: json("bad"), changesData: nil)
 precondition(partial.incomplete && partial.entries.count == 1)
 print("Verified feed parsing, partial outages and recording links")
+
+let weekly = ReadingWeek.counts(["a": spring.timeIntervalSince1970, "b": spring.timeIntervalSince1970+60, "c": -spring.timeIntervalSince1970, "d": utc("2026-03-08T03:10:00Z").timeIntervalSince1970, "e": utc("2026-02-05T13:00:00Z").timeIntervalSince1970], now: spring)
+precondition(weekly == [0,0,0,0,0,1,2])
+print("Verified seven-day study activity in Eastern time")

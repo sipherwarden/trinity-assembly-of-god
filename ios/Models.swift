@@ -168,3 +168,21 @@ enum ChurchDates {
         return f.string(from: day)
     }
 }
+
+enum ReadingWeek {
+    static func label(_ date: Date, pattern: String) -> String {
+        let formatter = DateFormatter()
+        formatter.timeZone = ChurchDates.calendar.timeZone
+        formatter.dateFormat = pattern
+        return formatter.string(from: date)
+    }
+    static func counts(_ records: [String:Double], now: Date) -> [Int] {
+        let totals = records.values.filter { $0 > 0 }.reduce(into: [String:Int]()) { result, stamp in
+            result[ChurchDates.key(Date(timeIntervalSince1970: stamp)), default: 0] += 1
+        }
+        return (0..<7).map { i in
+            let date = ChurchDates.calendar.date(byAdding: .day, value: i-6, to: now)!
+            return totals[ChurchDates.key(date)] ?? 0
+        }
+    }
+}

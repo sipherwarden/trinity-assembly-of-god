@@ -36,3 +36,7 @@ PrivacyInfo.xcprivacy declares app-only UserDefaults access for reading position
 The KJV dataset license is in public/connect/LICENSE.txt. Additional credits are on the [Trinity sources page](https://trinity-assembly-jc.jctn.workers.dev/sources/).
 
 Approximate journey sites use the Trinity atlas and [OpenBible.info Bible Geocoding](https://www.openbible.info/geo/) data, adapted into three reading sequences. See [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## Inbox and personal dashboard
+
+Open Today for the inbox, seven-day activity chart, study goals, history and Spanish welcome guide. Inbox preferences and read markers stay on the device. Urgent updates remain visible. The chart counts the latest completion for each checked lesson, grouped by Johnson City date. Public photographs load from Trinity with a solid background offline. Staff use the Sunday publishing studio link under My Trinity. It opens the protected web workspace in the browser and requires the existing approved staff account. Spanish reflections are original summaries. The full KJV remains in English.

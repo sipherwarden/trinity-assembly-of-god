@@ -32,6 +32,8 @@ struct TrinityTabs: View {
         case "sermons": SermonPlayer()
         case "journal": PrayerJournal()
         case "dashboard": MemberDashboard()
+        case "inbox": TrinityInbox()
+        case "spanish": SpanishHome()
         case "bulletin": SundayBulletin(now: Date())
         case "maps": BibleJourneys()
         case "arrival": ArrivalPlanner()
@@ -117,7 +119,12 @@ struct TodayScreen: View {
                     .padding(.vertical, 16)
                     .foregroundStyle(.white)
                     .tint(.white)
-                }.listRowBackground(Color(red: 0.15, green: 0.22, blue: 0.17))
+                }.listRowBackground(TrinityBackdrop(photo: "view"))
+                Section {
+                    NavigationLink { TrinityInbox() } label: { Label("Inbox", systemImage: "bell.badge") }
+                    NavigationLink { MemberDashboard() } label: { Label("My dashboard", systemImage: "chart.bar") }
+                    NavigationLink { SpanishHome() } label: { Label("Español", systemImage: "globe") }
+                }
                 Section("Explore") {
                     NavigationLink { StudyLibraryView() } label: { Label("Bible study · 200 lessons", systemImage: "books.vertical") }
                     NavigationLink { BibleJourneys() } label: { Label("Bible journeys", systemImage: "map") }
@@ -288,6 +295,7 @@ struct MemberDashboard: View {
     @EnvironmentObject private var progress: ReadingProgress
     var body: some View {
         List {
+            ReadingActivity(now: Date())
             Section("My studies") {
                 ProgressView(value: Double(progress.count), total: 200) {
                     Text("\(progress.count) of 200 lessons completed")
@@ -326,6 +334,7 @@ struct MyScreen: View {
                 NavigationLink { MemberDashboard() } label: { Label("Member dashboard", systemImage: "person.circle") }
                 NavigationLink { PrayerJournal() } label: { Label("Prayer journal", systemImage: "lock") }
                 NavigationLink { FamilyCenter() } label: { Label("Family center", systemImage: "house") }
+                NavigationLink { TrinityInbox() } label: { Label("Inbox", systemImage: "envelope") }
                 NavigationLink { AlertPreferences() } label: { Label("Notifications", systemImage: "bell") }
             }
             Section("Daily verse reminder") {
@@ -341,6 +350,7 @@ struct MyScreen: View {
             Section("On this iPhone") {
                 Text("Add the Trinity verse widget from the Home Screen widget gallery. The Bible, daily verse and lessons work offline.")
                 ChurchLink("Staff sign-in", "key", "admin")
+                ChurchLink("Sunday publishing studio", "calendar.badge.plus", "publishSunday")
                 Link("Privacy", destination: Trinity.site.appendingPathComponent("privacy/"))
                 Link("Sources", destination: Trinity.site.appendingPathComponent("sources/"))
             }
